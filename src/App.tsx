@@ -1,23 +1,118 @@
+
 import { useState } from 'react';
 import { Shield, Search, Users, Fingerprint, ArrowRight, Copy, Skull } from 'lucide-react';
+import { supabase } from './lib/supabase';
 
 export default function App() {
   const [screen, setScreen] = useState('home');
+  const [playerName, setPlayerName] = useState('');
   const [roomCode, setRoomCode] = useState('');
   const [createdCode, setCreatedCode] = useState('');
+  const [players, setPlayers] = useState<any[]>([]);
+  const [roomId, setRoomId] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
 
-  function createRoom() {
-    const code = Math.random().toString(36).substring(2, 8).toUpperCase();
-    setCreatedCode(code);
-    setScreen('lobby');
+  async function getPlayerId() {
+    let { data: { session } } = await supabase.auth.getSession();
+
+    if (!session) {
+      const { data, error } = await supabase.auth.signInAnonymously();
+      if (error) throw error;
+      session = data.session;
+    }
+
+    if (!session) throw new Error('Could not create player session.');
+    return session.user.id;
   }
 
-  function joinRoom() {
-    if (roomCode.trim().length !== 6) {
-      alert('Enter a valid 6-character room code.');
+  async function createRoom() {
+    if (playerName.trim().length < 2) {
+      setMessage('Enter your name (at least 2 characters).');
       return;
     }
-    setScreen('joining');
+
+    setBusy(true);
+    setMessage('');
+
+    try {
+      await getPlayerId();
+
+      const { data, error } = await supabase.rpc('create_game_room', {
+        p_player_name: playerName.trim()
+      });
+
+      if (error) throw error;
+
+      const room = data?.[0];
+      if (!room) throw new Error('Room was not created.');
+
+      setCreatedCode(room.room_code);
+      setRoomId(room.room_id);
+      setScreen('lobby');
+      loadPlayers(room.room_id);
+    } catch (error: any) {
+      setMessage(error.message || 'Could not create room.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function joinRoom() {
+    if (playerName.trim().length < 2) {
+      setMessage('Enter your name (at least 2 characters).');
+      return;
+    }
+
+    if (roomCode.trim().length !== 6) {
+      setMessage('Enter a valid 6-character room code.');
+      return;
+    }
+
+    setBusy(true);
+    setMessage('');
+
+    try {
+      await getPlayerId();
+
+      const { data, error } = await supabase.rpc('join_game_room', {
+        p_room_code: roomCode.trim().toUpperCase(),
+        p_player_name: playerName.trim()
+      });
+
+      if (error) throw error;
+
+      const room = data?.[0];
+      if (!room) throw new Error('Could not join room.');
+
+      setCreatedCode(room.room_code);
+      setRoomId(room.room_id);
+      setScreen('lobby');
+      loadPlayers(room.room_id);
+    } catch (error: any) {
+      setMessage(error.message || 'Could not join room.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function loadPlayers(id: string) {
+    const { data, error } = await supabase
+      .from('game_players')
+      .select('player_name')
+      .eq('room_id', id)
+      .order('joined_at');
+
+    if (!error) setPlayers(data || []);
+  }
+
+  async function copyCode() {
+    try {
+      await navigator.clipboard.writeText(createdCode);
+      setMessage('Room code copied!');
+    } catch {
+      setMessage('Your room code is ' + createdCode);
+    }
   }
 
   return (
@@ -38,20 +133,27 @@ export default function App() {
           </p>
 
           <div className="actions">
-            <button className="primary" onClick={createRoom}>
-              <Users size={19} /> CREATE A ROOM <ArrowRight size={18} />
+            <input
+              value={playerName}
+              onChange={e => setPlayerName(e.target.value)}
+              placeholder="YOUR PLAYER NAME"
+              maxLength={20}
+            />
+            <button className="primary" onClick={createRoom} disabled={busy}>
+              <Users size={19} /> {busy ? 'CREATING...' : 'CREATE A ROOM'} <ArrowRight size={18} />
             </button>
             <div className="joinbox">
               <input
                 value={roomCode}
                 onChange={e => setRoomCode(e.target.value.toUpperCase().slice(0, 6))}
-                placeholder="ENTER 6-DIGIT CODE"
+                placeholder="ENTER 6-CHARACTER CODE"
                 maxLength={6}
               />
-              <button className="secondary" onClick={joinRoom}>
-                JOIN ROOM
+              <button className="secondary" onClick={joinRoom} disabled={busy}>
+                {busy ? 'PLEASE WAIT...' : 'JOIN ROOM'}
               </button>
             </div>
+            {message && <p className="notice">{message}</p>}
           </div>
 
           <div className="features">
@@ -68,20 +170,16 @@ export default function App() {
           <h1>THE <span>LOBBY</span></h1>
           <p>Share this code with your friends.</p>
           <div className="roomcode">{createdCode}</div>
-          <button className="secondary" onClick={() => navigator.clipboard?.writeText(createdCode)}>
+          <button className="secondary" onClick={copyCode}>
             <Copy size={17} /> COPY ROOM CODE
           </button>
-          <p className="notice">Waiting for players. Multiplayer connection will be enabled when the Supabase backend is connected.</p>
+          {message && <p className="notice">{message}</p>}
+          <h3>PLAYERS IN ROOM ({players.length}/8)</h3>
+          {players.map((player, index) => (
+            <p key={index}>● {player.player_name}</p>
+          ))}
+          <p className="notice">Waiting for friends to join. Refreshing this page is not required yet.</p>
           <button className="textbutton" onClick={() => setScreen('home')}>← BACK TO HOME</button>
-        </section>
-      )}
-
-      {screen === 'joining' && (
-        <section className="panel">
-          <h1>ROOM <span>LOOKUP</span></h1>
-          <p>Room code: {roomCode}</p>
-          <p className="notice">Room verification will be available after the multiplayer backend is connected.</p>
-          <button className="textbutton" onClick={() => setScreen('home')}>← BACK</button>
         </section>
       )}
 
