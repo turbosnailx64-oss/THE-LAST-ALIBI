@@ -97,13 +97,18 @@ loadPlayers(room.created_room_id);
   }
 
   async function loadPlayers(id: string) {
-    const { data, error } = await supabase
-      .from('game_players')
-      .select('player_name')
-      .eq('room_id', id)
-      .order('joined_at');
+  const { data, error } = await supabase
+    .from('game_players')
+    .select('player_name')
+    .eq('room_id', id)
+    .order('joined_at');
 
-    if (!error) setPlayers(data || []);
+  if (error) {
+    setMessage('Player list error: ' + error.message);
+    return;
+  }
+
+  setPlayers(data || []);
   }
 
   async function copyCode() {
