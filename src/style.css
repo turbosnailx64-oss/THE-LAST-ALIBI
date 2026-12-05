@@ -1,0 +1,343 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #f3eee7;
+  background: #09090d;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 38%, #351014 0%, transparent 45%),
+    linear-gradient(145deg, #09090d, #151014 55%, #08080b);
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px clamp(18px, 5vw, 70px);
+  overflow: hidden;
+  position: relative;
+}
+
+.app::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  background-image: repeating-linear-gradient(
+    0deg, transparent, transparent 3px,
+    rgba(255,255,255,.025) 4px
+  );
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #4b2928;
+  padding-bottom: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Cinzel', serif;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #e8d5b0;
+  font-size: 17px;
+}
+
+.brand svg {
+  color: #c33b40;
+}
+
+.status, .eyebrow {
+  color: #b88b57;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.hero {
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+  text-align: center;
+  padding: 70px 0 55px;
+  animation: appear .8s ease both;
+}
+
+.eyebrow {
+  color: #d05a58;
+  margin-bottom: 25px;
+}
+
+.symbol {
+  width: 95px;
+  height: 95px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #714044;
+  border-radius: 50%;
+  margin: 0 auto 28px;
+  color: #d6b47e;
+  background: #180d11;
+  box-shadow: 0 0 45px #8b1b252b;
+}
+
+h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(38px, 8vw, 76px);
+  line-height: 1.15;
+  letter-spacing: 3px;
+  margin: 0;
+  font-weight: 800;
+}
+
+h1 span {
+  color: #bd343b;
+  text-shadow: 0 0 28px #a31c2840;
+}
+
+.subtitle {
+  color: #d7b77e;
+  font-weight: 800;
+  letter-spacing: 5px;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.description {
+  color: #a9a0a0;
+  max-width: 440px;
+  margin: 22px auto 34px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.actions {
+  width: 100%;
+  max-width: 430px;
+  margin: auto;
+}
+
+.primary, .secondary {
+  min-height: 54px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  transition: .2s;
+}
+
+.primary {
+  width: 100%;
+  border: 1px solid #e05050;
+  background: linear-gradient(110deg, #9d2029, #57151d);
+  color: white;
+  box-shadow: 0 8px 30px #9d202933;
+}
+
+.primary:hover {
+  background: #b52c36;
+  transform: translateY(-2px);
+}
+
+.joinbox {
+  display: flex;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.joinbox input {
+  min-width: 0;
+  flex: 1;
+  background: #151116;
+  color: #f5e8d4;
+  border: 1px solid #493238;
+  padding: 14px;
+  border-radius: 4px;
+  text-align: center;
+  letter-spacing: 3px;
+  font-size: 12px;
+  outline: none;
+}
+
+.joinbox input:focus {
+  border-color: #c34b50;
+}
+
+.secondary {
+  background: #171116;
+  color: #d9bd91;
+  border: 1px solid #72513d;
+  padding: 0 19px;
+}
+
+.secondary:hover {
+  background: #302018;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 70px;
+}
+
+.features div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #b88b57;
+}
+
+.features svg {
+  width: 22px;
+  height: 22px;
+}
+
+.features b {
+  color: #e8d5b0;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.features small {
+  color: #847b7b;
+  font-size: 11px;
+}
+
+.panel {
+  margin: auto;
+  width: 100%;
+  max-width: 480px;
+  padding: 45px 25px;
+  text-align: center;
+  border: 1px solid #573239;
+  background: #120e13ed;
+  box-shadow: 0 20px 80px #0008;
+}
+
+.panel h1 {
+  font-size: clamp(30px, 7vw, 48px);
+  margin: 20px 0;
+}
+
+.panel p {
+  color: #a99d9d;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.roomcode {
+  font-family: 'Cinzel', serif;
+  font-size: 42px;
+  letter-spacing: 9px;
+  color: #e5bd80;
+  padding: 24px 10px;
+  margin: 25px 0;
+  border: 1px dashed #805447;
+  background: #21131a;
+}
+
+.panel .secondary {
+  margin: auto;
+}
+
+.notice {
+  margin-top: 30px;
+  padding: 15px;
+  border: 1px solid #403038;
+  background: #1a1218;
+}
+
+.textbutton {
+  border: 0;
+  background: transparent;
+  color: #c78b7b;
+  margin-top: 20px;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+footer {
+  border-top: 1px solid #38272b;
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #786b6b;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 520px) {
+  .app {
+    padding: 18px;
+  }
+
+  .brand {
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  .status {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .hero {
+    padding: 55px 0 40px;
+  }
+
+  .features {
+    gap: 8px;
+    margin-top: 48px;
+  }
+
+  .features b {
+    font-size: 8px;
+    letter-spacing: .7px;
+  }
+
+  .features small {
+    font-size: 9px;
+  }
+
+  footer {
+    font-size: 7px;
+    letter-spacing: .6px;
+  }
+}
