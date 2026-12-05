@@ -1,0 +1,28 @@
+THE LAST ALIBI
+
+Everyone has a secret. One of you is a killer.
+
+THE LAST ALIBI is a mobile-first multiplayer murder mystery and social deduction game.
+
+Features
+
+- Private rooms for 4–8 players
+- Join using a room code
+- Secret roles assigned to each player
+- Unique murder cases and storylines
+- Investigation and evidence collection
+- Witness statements and suspect interrogation
+- Secret voting and final killer reveal
+- Live multiplayer gameplay on separate phones
+
+Technology
+
+- React and TypeScript
+- Supabase Authentication
+- Supabase PostgreSQL
+- Supabase Realtime
+- Supabase Edge Functions
+
+Development
+
+The project is being developed as a responsive web application, designed for both mobile and desktop.
