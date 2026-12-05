@@ -47,10 +47,10 @@ export default function App() {
       const room = data?.[0];
       if (!room) throw new Error('Room was not created.');
 
-      setCreatedCode(room.room_code);
-      setRoomId(room.room_id);
-      setScreen('lobby');
-      loadPlayers(room.room_id);
+      setCreatedCode(room.created_room_code);
+setRoomId(room.created_room_id);
+setScreen('lobby');
+loadPlayers(room.created_room_id);
     } catch (error: any) {
       setMessage(error.message || 'Could not create room.');
     } finally {
