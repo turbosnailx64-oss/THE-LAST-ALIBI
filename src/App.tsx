@@ -1,16 +1,28 @@
 
-import { useState } from 'react';
-import { Shield, Search, Users, Fingerprint, ArrowRight, Copy, Skull } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import {
+  Shield, Search, Users, Fingerprint, ArrowRight,
+  Copy, Skull, CheckCircle, Circle
+} from 'lucide-react';
 import { supabase } from './lib/supabase';
+
+type Player = {
+  player_name: string;
+  player_id: string;
+  is_ready: boolean;
+};
 
 export default function App() {
   const [screen, setScreen] = useState('home');
   const [playerName, setPlayerName] = useState('');
   const [roomCode, setRoomCode] = useState('');
   const [createdCode, setCreatedCode] = useState('');
-  const [players, setPlayers] = useState<any[]>([]);
+  const [players, setPlayers] = useState<Player[]>([]);
   const [roomId, setRoomId] = useState('');
+  const [myPlayerId, setMyPlayerId] = useState('');
+  const [hostId, setHostId] = useState('');
   const [busy, setBusy] = useState(false);
+  const [readyBusy, setReadyBusy] = useState(false);
   const [message, setMessage] = useState('');
 
   async function getPlayerId() {
@@ -26,6 +38,63 @@ export default function App() {
     return session.user.id;
   }
 
+  async function loadPlayers(id: string) {
+    const { data, error } = await supabase
+      .from('game_players')
+      .select('player_name, player_id, is_ready')
+      .eq('room_id', id)
+      .order('joined_at');
+
+    if (error) {
+      setMessage('Player list error: ' + error.message);
+      return;
+    }
+
+    setPlayers(data || []);
+  }
+
+  async function loadRoom(id: string) {
+    const { data, error } = await supabase
+      .from('game_rooms')
+      .select('host_id')
+      .eq('id', id)
+      .single();
+
+    if (error) {
+      setMessage('Room error: ' + error.message);
+      return;
+    }
+
+    setHostId(data.host_id);
+    await loadPlayers(id);
+  }
+
+  useEffect(() => {
+    if (!roomId) return;
+
+    const channel = supabase
+      .channel('room-' + roomId)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'game_players',
+          filter: 'room_id=eq.' + roomId
+        },
+        () => {
+          loadPlayers(roomId);
+        }
+      )
+      .subscribe();
+
+    loadPlayers(roomId);
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [roomId]);
+
   async function createRoom() {
     if (playerName.trim().length < 2) {
       setMessage('Enter your name (at least 2 characters).');
@@ -36,7 +105,7 @@ export default function App() {
     setMessage('');
 
     try {
-      await getPlayerId();
+      const playerId = await getPlayerId();
 
       const { data, error } = await supabase.rpc('create_game_room', {
         p_player_name: playerName.trim()
@@ -47,10 +116,11 @@ export default function App() {
       const room = data?.[0];
       if (!room) throw new Error('Room was not created.');
 
+      setMyPlayerId(playerId);
       setCreatedCode(room.created_room_code);
-setRoomId(room.created_room_id);
-setScreen('lobby');
-loadPlayers(room.created_room_id);
+      setRoomId(room.created_room_id);
+      setScreen('lobby');
+      await loadRoom(room.created_room_id);
     } catch (error: any) {
       setMessage(error.message || 'Could not create room.');
     } finally {
@@ -73,7 +143,7 @@ loadPlayers(room.created_room_id);
     setMessage('');
 
     try {
-      await getPlayerId();
+      const playerId = await getPlayerId();
 
       const { data, error } = await supabase.rpc('join_game_room', {
         p_room_code: roomCode.trim().toUpperCase(),
@@ -85,10 +155,11 @@ loadPlayers(room.created_room_id);
       const room = data?.[0];
       if (!room) throw new Error('Could not join room.');
 
+      setMyPlayerId(playerId);
       setCreatedCode(room.room_code);
       setRoomId(room.room_id);
       setScreen('lobby');
-      loadPlayers(room.room_id);
+      await loadRoom(room.room_id);
     } catch (error: any) {
       setMessage(error.message || 'Could not join room.');
     } finally {
@@ -96,19 +167,28 @@ loadPlayers(room.created_room_id);
     }
   }
 
-  async function loadPlayers(id: string) {
-  const { data, error } = await supabase
-    .from('game_players')
-    .select('player_name')
-    .eq('room_id', id)
-    .order('joined_at');
+  async function toggleReady() {
+    if (!roomId || readyBusy) return;
 
-  if (error) {
-    setMessage('Player list error: ' + error.message);
-    return;
-  }
+    const me = players.find(p => p.player_id === myPlayerId);
+    if (!me) return;
 
-  setPlayers(data || []);
+    setReadyBusy(true);
+    setMessage('');
+
+    try {
+      const { error } = await supabase.rpc('set_player_ready', {
+        p_room_id: roomId,
+        p_is_ready: !me.is_ready
+      });
+
+      if (error) throw error;
+      await loadPlayers(roomId);
+    } catch (error: any) {
+      setMessage(error.message || 'Could not update ready status.');
+    } finally {
+      setReadyBusy(false);
+    }
   }
 
   async function copyCode() {
@@ -119,6 +199,10 @@ loadPlayers(room.created_room_id);
       setMessage('Your room code is ' + createdCode);
     }
   }
+
+  const myPlayer = players.find(p => p.player_id === myPlayerId);
+  const readyCount = players.filter(p => p.is_ready).length;
+  const isHost = myPlayerId === hostId;
 
   return (
     <main className="app">
@@ -175,16 +259,65 @@ loadPlayers(room.created_room_id);
           <h1>THE <span>LOBBY</span></h1>
           <p>Share this code with your friends.</p>
           <div className="roomcode">{createdCode}</div>
+
           <button className="secondary" onClick={copyCode}>
             <Copy size={17} /> COPY ROOM CODE
           </button>
-          {message && <p className="notice">{message}</p>}
-          <h3>PLAYERS IN ROOM ({players.length}/8)</h3>
+
+          <h3>PLAYERS ({players.length}/8)</h3>
+          <p>{readyCount} PLAYER(S) READY</p>
+
           {players.map((player, index) => (
-            <p key={index}>● {player.player_name}</p>
+            <div
+              key={player.player_id}
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: '10px',
+                padding: '12px',
+                margin: '8px 0',
+                background: '#21171d',
+                border: '1px solid #493038',
+                textAlign: 'left'
+              }}
+            >
+              <span>
+                {index + 1}. {player.player_name}
+                {player.player_id === hostId && (
+                  <small style={{ color: '#e5bd80' }}> · HOST</small>
+                )}
+                {player.player_id === myPlayerId && (
+                  <small style={{ color: '#aaa' }}> · YOU</small>
+                )}
+              </span>
+              <span style={{ color: player.is_ready ? '#69d69a' : '#a99d9d' }}>
+                {player.is_ready ? <CheckCircle size={19} /> : <Circle size={19} />}
+                {player.is_ready ? ' READY' : ' WAITING'}
+              </span>
+            </div>
           ))}
-          <p className="notice">Waiting for friends to join. Refreshing this page is not required yet.</p>
-          <button className="textbutton" onClick={() => setScreen('home')}>← BACK TO HOME</button>
+
+          <button
+            className="primary"
+            onClick={toggleReady}
+            disabled={readyBusy || !myPlayer}
+            style={{ marginTop: '20px' }}
+          >
+            {readyBusy ? 'UPDATING...' : myPlayer?.is_ready ? 'NOT READY' : 'I AM READY'}
+          </button>
+
+          <p className="notice">
+            {players.length < 4
+              ? `Waiting for ${4 - players.length} more player(s). Minimum 4 players required.`
+              : 'Minimum player count reached. Waiting for everyone to get ready.'}
+          </p>
+
+          {message && <p className="notice">{message}</p>}
+
+          <button className="textbutton" onClick={() => setScreen('home')}>
+            ← BACK TO HOME
+          </button>
         </section>
       )}
 
