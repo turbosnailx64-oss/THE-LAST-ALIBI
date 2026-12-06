@@ -190,7 +190,7 @@ export default function App() {
       setReadyBusy(false);
     }
   }
-
+startGame() 
   async function copyCode() {
     try {
       await navigator.clipboard.writeText(createdCode);
