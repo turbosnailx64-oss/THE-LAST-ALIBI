@@ -307,6 +307,21 @@ export default function App() {
             {readyBusy ? 'UPDATING...' : myPlayer?.is_ready ? 'NOT READY' : 'I AM READY'}
           </button>
 
+          {isHost && (
+  <button
+    className="primary"
+    onClick={startGame}
+    disabled={
+      busy ||
+      players.length < 4 ||
+      players.length > 8 ||
+      readyCount !== players.length
+    }
+    style={{ marginTop: '12px' }}
+  >
+    {busy ? 'STARTING...' : 'START GAME'}
+  </button>
+)}
           <p className="notice">
             {players.length < 4
               ? `Waiting for ${4 - players.length} more player(s). Minimum 4 players required.`
