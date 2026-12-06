@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import {
   Shield, Search, Users, Fingerprint, ArrowRight,
@@ -190,7 +189,25 @@ export default function App() {
       setReadyBusy(false);
     }
   }
-startGame() 
+async function startGame() {
+  if (!roomId || !isHost || busy) return;
+
+  setBusy(true);
+  setMessage('');
+
+  try {
+    const { error } = await supabase.rpc('start_game', {
+      p_room_id: roomId
+    });
+
+    if (error) throw error;
+    setMessage('Game started!');
+  } catch (error: any) {
+    setMessage(error.message || 'Could not start game.');
+  } finally {
+    setBusy(false);
+  }
+} 
   async function copyCode() {
     try {
       await navigator.clipboard.writeText(createdCode);
