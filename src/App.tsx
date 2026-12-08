@@ -217,7 +217,6 @@ async function loadMyRole(id: string) {
     }
   }
 async function startGame() {
-async function startGame() {
   if (!roomId || !isHost || busy) return;
 
   setBusy(true);
