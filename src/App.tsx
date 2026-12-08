@@ -77,6 +77,24 @@ useEffect(() => {
     await loadPlayers(id);
   }
 
+async function loadMyRole(id: string) {
+  const { data, error } = await supabase.rpc('get_my_role', {
+    p_room_id: id
+  });
+
+  if (error) {
+    setMessage('Private role error: ' + error.message);
+    return;
+  }
+
+  const role = data?.[0];
+
+  if (role) {
+    setMyRole(role.role_name);
+    setMyPrivateData(role.private_data);
+    setScreen('role');
+  }
+}
   useEffect(() => {
     if (!roomId) return;
 
