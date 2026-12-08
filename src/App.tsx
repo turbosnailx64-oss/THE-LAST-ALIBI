@@ -13,6 +13,7 @@ type Player = {
 
 export default function App() {
   const [screen, setScreen] = useState('home');
+  const [showIntro, setShowIntro] = useState(true);
   const [playerName, setPlayerName] = useState('');
   const [roomCode, setRoomCode] = useState('');
   const [createdCode, setCreatedCode] = useState('');
@@ -23,7 +24,13 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [readyBusy, setReadyBusy] = useState(false);
   const [message, setMessage] = useState('');
+useEffect(() => {
+  const timer = window.setTimeout(() => {
+    setShowIntro(false);
+  }, 2200);
 
+  return () => window.clearTimeout(timer);
+}, []);
   async function getPlayerId() {
     let { data: { session } } = await supabase.auth.getSession();
 
@@ -223,6 +230,26 @@ async function startGame() {
 
   return (
     <main className="app">
+      {showIntro && (
+  <div className="intro-screen">
+    <div className="intro-content">
+      <Skull size={48} />
+      <p className="intro-label">A MULTIPLAYER MURDER MYSTERY</p>
+      <h1>THE LAST <span>ALIBI</span></h1>
+      <p className="intro-tagline">
+        EVERYONE HAS A SECRET.
+        <br />
+        ONE OF YOU IS A KILLER.
+      </p>
+      <button
+        className="intro-skip"
+        onClick={() => setShowIntro(false)}
+      >
+        SKIP INTRO →
+      </button>
+    </div>
+  </div>
+)}
       <header className="topbar">
         <div className="brand"><Skull size={25} /> THE LAST ALIBI</div>
         <span className="status">CASE FILES / 001</span>
