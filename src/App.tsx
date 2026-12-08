@@ -414,7 +414,49 @@ async function startGame() {
           </button>
         </section>
       )}
+      {screen === 'role' && (
+        <section className="panel">
+          <div className="eyebrow">CONFIDENTIAL CASE FILE</div>
 
+          <h1>YOUR <span>SECRET ROLE</span></h1>
+
+          <p>Keep your identity hidden. Do not show this screen to other players.</p>
+
+          <div
+            style={{
+              margin: '25px 0',
+              padding: '25px 15px',
+              background: '#21171d',
+              border: '1px solid #a33b4b',
+              borderRadius: '12px'
+            }}
+          >
+            <Skull size={38} />
+            <h2 style={{ color: '#e5bd80', fontSize: '28px' }}>
+              {myRole}
+            </h2>
+            <p>YOUR IDENTITY IN THIS CASE</p>
+          </div>
+
+          {myPrivateData && (
+            <div style={{ textAlign: 'left', margin: '20px 0' }}>
+              <h3>YOUR PRIVATE INFORMATION</h3>
+              <pre style={{
+                whiteSpace: 'pre-wrap',
+                overflowWrap: 'anywhere',
+                color: '#eee',
+                fontFamily: 'inherit'
+              }}>
+                {JSON.stringify(myPrivateData, null, 2)}
+              </pre>
+            </div>
+          )}
+
+          <p className="notice">
+            Trust carefully. Everyone has something to hide.
+          </p>
+        </section>
+      )}
       <footer>
         <span>THE LAST ALIBI © 2026</span>
         <span>EVERY SECRET LEAVES A TRACE.</span>
