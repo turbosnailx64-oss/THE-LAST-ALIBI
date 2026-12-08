@@ -95,44 +95,35 @@ async function loadMyRole(id: string) {
     setScreen('role');
   }
 }
-  useEffect(() => {
-  if (!roomId) return;
+    useEffect(() => {
+    if (!roomId) return;
 
-  const channel = supabase
-    .channel('room-' + roomId)
-    .on(
-      'postgres_changes',
-      {
-        event: '*',
-        schema: 'public',
-        table: 'game_players',
-        filter: 'room_id=eq.' + roomId
-      },
-    )
-    .on(
-      'postgres_changes',
-      {
-        event: 'UPDATE',
-        schema: 'public',
-        table: 'game_rooms',
-        filter: 'id=eq.' + roomId
-      },
-      (payload) => {
-        if (payload.new.status === 'playing') {
-          loadMyRole(roomId);
-        }
-      }
-    )
-    .subscribe();
-
-  loadPlayers(roomId);
-
-  return () => {
-    supabase.removeChannel(channel);
-  };
-}, [roomId]);
+    const channel = supabase
+      .channel('room-' + roomId)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'game_players',
+          filter: 'room_id=eq.' + roomId
+        },
         () => {
           loadPlayers(roomId);
+        }
+      )
+      .on(
+        'postgres_changes',
+        {
+          event: 'UPDATE',
+          schema: 'public',
+          table: 'game_rooms',
+          filter: 'id=eq.' + roomId
+        },
+        (payload) => {
+          if (payload.new.status === 'playing') {
+            loadMyRole(roomId);
+          }
         }
       )
       .subscribe();
