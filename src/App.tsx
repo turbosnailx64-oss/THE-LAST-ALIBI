@@ -108,9 +108,6 @@ async function loadMyRole(id: string) {
         table: 'game_players',
         filter: 'room_id=eq.' + roomId
       },
-      () => {
-        loadPlayers(roomId);
-      }
     )
     .on(
       'postgres_changes',
