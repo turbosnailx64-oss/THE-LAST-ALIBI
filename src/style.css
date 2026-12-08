@@ -341,3 +341,91 @@ footer {
     letter-spacing: .6px;
   }
 }
+/* THE LAST ALIBI - CINEMATIC INTRO */
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(ellipse at center, #351014 0%, #100b10 48%, #050507 100%);
+  animation: introFade 2.2s ease forwards;
+}
+
+.intro-content {
+  text-align: center;
+  animation: introRise 1.2s ease both;
+}
+
+.intro-content > svg {
+  color: #c33b40;
+  margin-bottom: 24px;
+  filter: drop-shadow(0 0 18px #b51f35);
+}
+
+.intro-label {
+  color: #c49a68;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 22px;
+}
+
+.intro-content h1 {
+  font-size: clamp(32px, 8vw, 58px);
+  color: #eee3d5;
+  letter-spacing: 3px;
+}
+
+.intro-content h1 span {
+  color: #c33b40;
+  text-shadow: 0 0 25px #c33b4066;
+}
+
+.intro-tagline {
+  color: #cbb9aa;
+  font-size: 11px;
+  letter-spacing: 3px;
+  line-height: 2.2;
+  margin-top: 25px;
+}
+
+.intro-skip {
+  margin-top: 42px;
+  padding: 12px 25px;
+  color: #d8b88c;
+  background: transparent;
+  border: 1px solid #694047;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.intro-skip:hover {
+  background: #4a1720;
+}
+
+@keyframes introFade {
+  0%, 75% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@keyframes introRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen,
+  .intro-content {
+    animation-duration: 0.01ms;
+  }
+}
