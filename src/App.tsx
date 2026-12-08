@@ -217,6 +217,7 @@ async function loadMyRole(id: string) {
     }
   }
 async function startGame() {
+async function startGame() {
   if (!roomId || !isHost || busy) return;
 
   setBusy(true);
@@ -228,13 +229,14 @@ async function startGame() {
     });
 
     if (error) throw error;
-    setMessage('Game started!');
+
+    await loadMyRole(roomId);
   } catch (error: any) {
     setMessage(error.message || 'Could not start game.');
   } finally {
     setBusy(false);
   }
-} 
+}
   async function copyCode() {
     try {
       await navigator.clipboard.writeText(createdCode);
