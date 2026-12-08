@@ -450,3 +450,88 @@ body {
   background: rgba(12, 8, 11, 0.90);
   backdrop-filter: blur(5px);
 }
+
+/* THE LAST ALIBI — NOIR CONTRAST 1.1 */
+
+/* Richer, darker cinematic overlay */
+body {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 3, 5, 0.30),
+      rgba(5, 3, 5, 0.18) 45%,
+      rgba(5, 3, 5, 0.58)
+    ),
+    url('/the-last-alibi-noir-bg.webp')
+    center top / cover no-repeat fixed;
+}
+
+.app {
+  background: linear-gradient(
+    180deg,
+    rgba(5, 3, 5, 0.12),
+    rgba(5, 3, 5, 0.22)
+  );
+}
+
+/* Improve headline readability */
+.hero h1,
+.hero .subtitle,
+.hero .description {
+  text-shadow: 0 2px 12px #000, 0 2px 24px #000;
+}
+
+.eyebrow {
+  text-shadow: 0 2px 12px #000;
+}
+
+/* Elegant fingerprint glow */
+.symbol {
+  border-color: #b18a50;
+  box-shadow:
+    0 0 25px rgba(190, 145, 75, 0.20),
+    0 0 65px rgba(140, 25, 35, 0.25);
+}
+
+/* Premium feature strip */
+.features {
+  padding: 18px 8px;
+  border: 1px solid rgba(190, 145, 75, 0.25);
+  border-radius: 8px;
+  background: rgba(7, 5, 7, 0.72);
+  backdrop-filter: blur(7px);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+}
+
+.features div {
+  text-shadow: 0 2px 8px #000;
+}
+
+/* Refined room code input */
+.joinbox input {
+  background: rgba(12, 8, 11, 0.94);
+  border-color: rgba(190, 145, 75, 0.48);
+}
+
+.joinbox input:focus {
+  border-color: #d4ad70;
+  box-shadow: 0 0 14px rgba(190, 145, 75, 0.20);
+}
+
+/* Keep primary action prominent */
+.primary {
+  box-shadow:
+    0 8px 28px rgba(150, 20, 35, 0.32),
+    inset 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.secondary {
+  background: rgba(12, 8, 11, 0.94);
+}
+
+/* Mobile readability */
+@media (max-width: 520px) {
+  .features {
+    background: rgba(7, 5, 7, 0.82);
+  }
+}
