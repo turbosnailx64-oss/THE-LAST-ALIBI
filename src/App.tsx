@@ -24,6 +24,8 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [readyBusy, setReadyBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const [myRole, setMyRole] = useState('');
+const [myPrivateData, setMyPrivateData] = useState<any>(null);
 useEffect(() => {
   const timer = window.setTimeout(() => {
     setShowIntro(false);
