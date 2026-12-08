@@ -429,3 +429,24 @@ footer {
     animation-duration: 0.01ms;
   }
 }
+/* THE LAST ALIBI — NOIR LOBBY BACKGROUND */
+
+body {
+  background:
+    #080708
+    url('/the-last-alibi-noir-bg.webp')
+    center top / cover no-repeat fixed;
+}
+
+.app {
+  background: linear-gradient(
+    180deg,
+    rgba(5, 4, 6, 0.28),
+    rgba(5, 4, 6, 0.48)
+  );
+}
+
+.panel {
+  background: rgba(12, 8, 11, 0.90);
+  backdrop-filter: blur(5px);
+}
