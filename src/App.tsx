@@ -640,6 +640,16 @@ function startSoloCase() {
             </div>
           )}
 
+{soloRoles.length > 0 && (
+  <button
+    className="primary"
+    onClick={startSoloCase}
+    style={{ marginBottom: '15px' }}
+  >
+    <Search size={17} /> REVEAL CRIME SCENE
+  </button>
+)}
+
           <p>Next stage: give the simulated players roles and make them participate in the test match.</p>
 
           <button
