@@ -660,6 +660,37 @@ function startSoloCase() {
           </button>
         </section>
       )}
+      {screen === 'solo-case' && developerVerified && soloCase && (
+  <section className="panel">
+    <div className="eyebrow">CASE FILE · CLASSIFIED</div>
+    <h1>{soloCase.title}</h1>
+
+    <img
+      src={soloCase.image}
+      alt="Crime scene"
+      style={{
+        width: '100%',
+        maxHeight: '260px',
+        objectFit: 'cover',
+        border: '1px solid #b88b57',
+        borderRadius: '8px',
+        margin: '15px 0'
+      }}
+    />
+
+    <h2>{soloCase.location}</h2>
+    <p><b>VICTIM:</b> {soloCase.victim}</p>
+    <p><b>DISCOVERED:</b> {soloCase.discoveredAt}</p>
+    <p>{soloCase.summary}</p>
+
+    <button
+      className="primary"
+      onClick={() => setScreen('solo-test')}
+    >
+      BEGIN INVESTIGATION
+    </button>
+  </section>
+)}
       {screen === 'lobby' && (
         <section className="panel">
           <div className="eyebrow">PRIVATE GAME ROOM</div>
