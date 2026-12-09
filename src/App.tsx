@@ -261,7 +261,8 @@ async function startGame() {
   setBusy(true);
   setMessage('');
 
-      const { error } = await supabase.rpc('start_game', {
+  try {
+    const { error } = await supabase.rpc('start_game', {
       p_room_id: roomId
     });
 
@@ -274,10 +275,6 @@ async function startGame() {
     if (caseError) throw caseError;
 
     await loadCase(roomId);
-    await loadMyRole(roomId);
-
-    if (error) throw error;
-
     await loadMyRole(roomId);
   } catch (error: any) {
     setMessage(error.message || 'Could not start game.');
