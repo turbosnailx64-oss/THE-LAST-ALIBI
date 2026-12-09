@@ -519,6 +519,47 @@ async function startGame() {
           </button>
         </section>
       )}
+      {screen === 'solo-test' && developerVerified && (
+        <section className="panel">
+          <div className="eyebrow">PRIVATE DEVELOPER TEST</div>
+          <h1>SOLO <span>LOBBY</span></h1>
+          <p>This is a private test lobby. No real multiplayer room or database players are created.</p>
+
+          <div style={{
+            margin: '22px 0',
+            padding: '14px',
+            border: '1px solid #b88b57',
+            background: 'rgba(25, 16, 18, 0.92)',
+            textAlign: 'left'
+          }}>
+            <b style={{ color: '#e5bd80' }}>01 · YOU — HOST</b>
+            <p style={{ margin: '5px 0 0' }}>Developer player · Connected</p>
+          </div>
+
+          {['AI PLAYER 01', 'AI PLAYER 02', 'AI PLAYER 03'].map((name, index) => (
+            <div key={name} style={{
+              margin: '10px 0',
+              padding: '14px',
+              border: '1px solid #493038',
+              background: 'rgba(20, 14, 18, 0.92)',
+              textAlign: 'left'
+            }}>
+              <b style={{ color: '#e8d5b0' }}>{String(index + 2).padStart(2, '0')} · {name}</b>
+              <p style={{ margin: '5px 0 0' }}>Simulated player slot · Ready</p>
+            </div>
+          ))}
+
+          <p className="notice">4 / 4 TEST PLAYERS READY</p>
+          <p>Next stage: give the simulated players roles and make them participate in the test match.</p>
+
+          <button
+            className="secondary"
+            onClick={() => setScreen('developer')}
+          >
+            ← BACK TO DEVELOPER DASHBOARD
+          </button>
+        </section>
+      )}
       {screen === 'lobby' && (
         <section className="panel">
           <div className="eyebrow">PRIVATE GAME ROOM</div>
