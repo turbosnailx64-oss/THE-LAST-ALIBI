@@ -524,6 +524,14 @@ async function startGame() {
           <p>Next, we'll add three AI players so you can test the game alone.</p>
 
           <button
+            className="primary"
+            onClick={() => setScreen('solo-test')}
+            style={{ marginBottom: '12px' }}
+          >
+            <Users size={17} /> OPEN SOLO TEST LOBBY
+          </button>
+
+          <button
             className="secondary"
             onClick={async () => {
               await supabase.auth.signOut();
