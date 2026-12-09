@@ -261,10 +261,20 @@ async function startGame() {
   setBusy(true);
   setMessage('');
 
-  try {
-    const { error } = await supabase.rpc('start_game', {
+      const { error } = await supabase.rpc('start_game', {
       p_room_id: roomId
     });
+
+    if (error) throw error;
+
+    const { error: caseError } = await supabase.rpc('assign_random_case', {
+      p_room_id: roomId
+    });
+
+    if (caseError) throw caseError;
+
+    await loadCase(roomId);
+    await loadMyRole(roomId);
 
     if (error) throw error;
 
