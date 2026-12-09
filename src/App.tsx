@@ -643,11 +643,7 @@ function startSoloCase() {
               ))}
             </div>
           )}
->
-  <Search size={17} /> REVEAL CRIME SCENE
-</button>
-
-          <p>Next stage: give the simulated players roles and make them participate in the test match.</p>
+     <p>Next stage: give the simulated players roles and make them participate in the test match.</p>
 
           <button
             className="secondary"
