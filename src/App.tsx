@@ -289,6 +289,22 @@ async function startGame() {
     setBusy(false);
   }
 }
+  function startSoloTest() {
+    const testPlayers = [
+      { name: 'YOU — HOST', role: 'Killer' },
+      { name: 'AI PLAYER 01', role: 'Detective' },
+      { name: 'AI PLAYER 02', role: 'Witness' },
+      { name: 'AI PLAYER 03', role: 'Forensic Expert' }
+    ];
+
+    for (let i = testPlayers.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [testPlayers[i], testPlayers[j]] = [testPlayers[j], testPlayers[i]];
+    }
+
+    setSoloRoles(testPlayers);
+    setMessage('Random roles assigned successfully.');
+  }
   async function copyCode() {
     try {
       await navigator.clipboard.writeText(createdCode);
