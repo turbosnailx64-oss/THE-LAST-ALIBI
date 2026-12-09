@@ -81,7 +81,30 @@ useEffect(() => {
 async function loadMyRole(id: string) {
   const { data, error } = await supabase.rpc('get_my_role', {
     p_room_id: id
-  });
+  });async function loadCase(id: string) {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const { data, error } = await supabase
+      .from('game_rooms')
+      .select('case_title, case_location, case_image, case_intro, victim_name, discovery_time')
+      .eq('id', id)
+      .single();
+
+    if (error) {
+      setMessage('Case loading error: ' + error.message);
+      return;
+    }
+
+    if (data?.case_title) {
+      setCaseData(data);
+      setScreen('case');
+      return;
+    }
+
+    await new Promise(resolve => setTimeout(resolve, 700));
+  }
+
+  setMessage('The crime scene is not ready yet. Please wait.');
+  }
 
   if (error) {
     setMessage('Private role error: ' + error.message);
