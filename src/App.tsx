@@ -304,6 +304,10 @@ async function startGame() {
     }
 
     setSoloRoles(testPlayers);
+   setMessage('Roles assigned. Crime scene incoming...');
+setTimeout(() => {
+  startSoloCase();
+}, 5000);
     setMessage('Random roles assigned successfully.');
   }
   
@@ -639,11 +643,6 @@ function startSoloCase() {
               ))}
             </div>
           )}
-
-<button
-  className="primary"
-  onClick={startSoloCase}
-  style={{ marginBottom: '15px' }}
 >
   <Search size={17} /> REVEAL CRIME SCENE
 </button>
