@@ -407,7 +407,49 @@ async function startGame() {
           </div>
         </section>
       )}
+      {screen === 'developer-login' && (
+        <section className="panel">
+          <div className="eyebrow">RESTRICTED AREA</div>
+          <h1>DEVELOPER <span>LOGIN</span></h1>
+          <p>Authorized developer account only.</p>
 
+          <input
+            type="email"
+            value={developerEmail}
+            onChange={e => setDeveloperEmail(e.target.value)}
+            placeholder="DEVELOPER EMAIL"
+            autoComplete="username"
+          />
+
+          <input
+            type="password"
+            value={developerPassword}
+            onChange={e => setDeveloperPassword(e.target.value)}
+            placeholder="DEVELOPER PASSWORD"
+            autoComplete="current-password"
+          />
+
+          <button
+            className="primary"
+            onClick={developerLogin}
+            disabled={developerBusy || !developerEmail || !developerPassword}
+          >
+            {developerBusy ? 'VERIFYING...' : 'VERIFY DEVELOPER ACCESS'}
+          </button>
+
+          {message && <p className="notice">{message}</p>}
+
+          <button
+            className="secondary"
+            onClick={() => {
+              setDeveloperPassword('');
+              setScreen('home');
+            }}
+          >
+            BACK TO HOME
+          </button>
+        </section>
+      )}
       {screen === 'lobby' && (
         <section className="panel">
           <div className="eyebrow">PRIVATE GAME ROOM</div>
