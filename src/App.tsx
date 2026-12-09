@@ -684,6 +684,62 @@ function startSoloCase() {
     </button>
   </section>
 )}
+      
+{screen === 'solo-investigation' && developerVerified && soloCase && (
+  <section className="panel">
+    <div className="eyebrow">CONFIDENTIAL · INVESTIGATION ACTIVE</div>
+    <h1>THE <span>INVESTIGATION</span></h1>
+
+    <h2>{soloCase.title}</h2>
+
+    <img
+      src={soloCase.image}
+      alt="Crime scene photograph"
+      style={{
+        width: '100%',
+        maxHeight: '280px',
+        objectFit: 'cover',
+        border: '1px solid #b88b57',
+        borderRadius: '8px',
+        margin: '15px 0'
+      }}
+    />
+
+    <h2>CASE OVERVIEW</h2>
+    <p><b>LOCATION:</b> {soloCase.location}</p>
+    <p><b>VICTIM:</b> {soloCase.victim}</p>
+    <p><b>DISCOVERED:</b> {soloCase.discoveredAt}</p>
+    <p>{soloCase.summary}</p>
+
+    <h2>EVIDENCE DISCOVERED</h2>
+    <ul>
+      <li>A suspicious object found near the victim.</li>
+      <li>Possible fingerprints recovered at the scene.</li>
+      <li>An unexplained clue discovered nearby.</li>
+    </ul>
+
+    <h2>INVESTIGATION TIMELINE</h2>
+    <ul>
+      <li>10:00 PM — Last known activity before the incident.</li>
+      <li>11:00 PM — Possible time of the crime.</li>
+      <li>{soloCase.discoveredAt} — Victim discovered.</li>
+    </ul>
+
+    <h2>PERSONS OF INTEREST</h2>
+    <div className="features">
+      <p>01 · Estate Manager — Unknown alibi</p>
+      <p>02 · Family Member — Suspicious behaviour</p>
+      <p>03 · Security Guard — Timeline needs verification</p>
+    </div>
+
+    <button
+      className="secondary"
+      onClick={() => setScreen('solo-case')}
+    >
+      ← BACK TO CASE INTRODUCTION
+    </button>
+  </section>
+)}
       {screen === 'lobby' && (
         <section className="panel">
           <div className="eyebrow">PRIVATE GAME ROOM</div>
