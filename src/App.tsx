@@ -32,7 +32,8 @@ const [developerPassword, setDeveloperPassword] = useState('');
 const [developerCode, setDeveloperCode] = useState('');
   const [developerBusy, setDeveloperBusy] = useState(false);
 const [developerVerified, setDeveloperVerified] = useState(false);
-useEffect(() => {
+const [soloRoles, setSoloRoles] = useState<{ name: string; role: string }[]>([]);
+  useEffect(() => {
   const timer = window.setTimeout(() => {
     setShowIntro(false);
   }, 2200);
