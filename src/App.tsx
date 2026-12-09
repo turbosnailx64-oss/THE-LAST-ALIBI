@@ -459,7 +459,7 @@ async function startGame() {
           <button
             className="primary"
             onClick={developerLogin}
-            disabled={developerBusy || !developerEmail || !developerPassword}
+            disabled={developerBusy || !developerEmail || !developerPassword || developerCode.length !== 6}
           >
             {developerBusy ? 'VERIFYING...' : 'VERIFY DEVELOPER ACCESS'}
           </button>
