@@ -306,6 +306,42 @@ async function startGame() {
     setSoloRoles(testPlayers);
     setMessage('Random roles assigned successfully.');
   }
+  
+function startSoloCase() {
+  const cases = [
+    {
+      title: 'THE BLACKWOOD MANOR MURDER',
+      location: 'Blackwood Manor — Kerala',
+      victim: 'Edward Blackwood',
+      summary: 'A wealthy estate owner is discovered dead inside his locked study. A broken pocket watch and a missing letter are found nearby.',
+      discoveredAt: '11:45 PM',
+      image: '/cases/blackwood-manor.jpg'
+    },
+    {
+      title: 'DEATH AT THE GRAND HOTEL',
+      location: 'The Grand Hotel — Kochi',
+      victim: 'Richard D’Souza',
+      summary: 'A businessman is found dead in his hotel suite. The room appears untouched, but a strange message is written on the mirror.',
+      discoveredAt: '10:20 PM',
+      image: '/cases/grand-hotel.jpg'
+    },
+    {
+      title: 'THE LAST VOYAGE',
+      location: 'Aboard the Ocean Star',
+      victim: 'Captain James Mathew',
+      summary: 'The captain is found dead inside his private cabin during a storm. The ship’s logbook has mysteriously disappeared.',
+      discoveredAt: '02:15 AM',
+      image: '/cases/cruise-ship.jpg'
+    }
+  ];
+
+  const selectedCase = cases[
+    Math.floor(Math.random() * cases.length)
+  ];
+
+  setSoloCase(selectedCase);
+  setScreen('solo-case');
+}
   async function copyCode() {
     try {
       await navigator.clipboard.writeText(createdCode);
