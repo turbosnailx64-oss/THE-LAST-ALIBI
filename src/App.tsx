@@ -27,6 +27,7 @@ export default function App() {
   const [myRole, setMyRole] = useState('');
 const [myPrivateData, setMyPrivateData] = useState<any>(null);
 useEffect(() => {
+ const [caseData, setCaseData] = useState<any>(null);
   const timer = window.setTimeout(() => {
     setShowIntro(false);
   }, 2200);
