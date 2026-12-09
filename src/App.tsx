@@ -295,7 +295,37 @@ async function startGame() {
       setMessage('Your room code is ' + createdCode);
     }
   }
+  async function developerLogin() {
+    setDeveloperBusy(true);
+    setMessage('');
 
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: developerEmail,
+        password: developerPassword
+      });
+
+      if (error) throw error;
+
+      const { data, error: verifyError } = await supabase.rpc('is_developer');
+
+      if (verifyError) throw verifyError;
+
+      if (data === true) {
+        setDeveloperVerified(true);
+        setDeveloperPassword('');
+        setScreen('developer');
+        setMessage('Developer access granted.');
+      } else {
+        await supabase.auth.signOut();
+        setMessage('ACCESS DENIED: You are not an authorized developer.');
+      }
+    } catch (error: any) {
+      setMessage(error.message || 'Developer login failed.');
+    } finally {
+      setDeveloperBusy(false);
+    }
+  }
   const myPlayer = players.find(p => p.player_id === myPlayerId);
   const readyCount = players.filter(p => p.is_ready).length;
   const isHost = myPlayerId === hostId;
