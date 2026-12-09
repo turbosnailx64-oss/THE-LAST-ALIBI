@@ -678,7 +678,7 @@ function startSoloCase() {
 
     <button
       className="primary"
-      onClick={() => setScreen('solo-test')}
+      onClick={() => setScreen('solo-investigation')}
     >
       BEGIN INVESTIGATION
     </button>
