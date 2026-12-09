@@ -565,8 +565,36 @@ async function startGame() {
               <p style={{ margin: '5px 0 0' }}>Simulated player slot · Ready</p>
             </div>
           ))}
-
+          
           <p className="notice">4 / 4 TEST PLAYERS READY</p>
+          
+          <button
+            className="primary"
+            onClick={startSoloTest}
+            style={{ marginBottom: '15px' }}
+          >
+            <Skull size={17} /> START SOLO TEST
+          </button>
+
+          {soloRoles.length > 0 && (
+            <div style={{ margin: '20px 0', textAlign: 'left' }}>
+              <h2>SECRET ROLE ASSIGNMENTS</h2>
+              {soloRoles.map((player, index) => (
+                <div key={player.name} style={{
+                  margin: '10px 0',
+                  padding: '14px',
+                  border: '1px solid #b88b57',
+                  background: 'rgba(25, 16, 18, 0.92)'
+                }}>
+                  <b>{String(index + 1).padStart(2, '0')} · {player.name}</b>
+                  <p style={{ margin: '6px 0 0', color: '#e5bd80' }}>
+                    ROLE: {player.role.toUpperCase()}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+
           <p>Next stage: give the simulated players roles and make them participate in the test match.</p>
 
           <button
