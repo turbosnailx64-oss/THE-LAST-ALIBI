@@ -90,11 +90,10 @@ async function loadMyRole(id: string) {
 
   const role = data?.[0];
 
-  if (role) {
+    if (role) {
     setMyRole(role.role_name);
     setMyPrivateData(role.private_data);
-    setScreen('role');
-  }
+    }
 }
 
 async function loadCase(id: string) {
