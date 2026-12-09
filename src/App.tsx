@@ -145,11 +145,12 @@ async function loadCase(id: string) {
           table: 'game_rooms',
           filter: 'id=eq.' + roomId
         },
-        (payload) => {
+                async (payload) => {
           if (payload.new.status === 'playing') {
-            loadMyRole(roomId);
+            await loadCase(roomId);
+            await loadMyRole(roomId);
           }
-        }
+                }
       )
       .subscribe();
 
