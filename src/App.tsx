@@ -29,7 +29,8 @@ const [caseData, setCaseData] = useState<any>(null);
   const [myPrivateData, setMyPrivateData] = useState<any>(null);
   const [developerEmail, setDeveloperEmail] = useState('');
 const [developerPassword, setDeveloperPassword] = useState('');
-const [developerBusy, setDeveloperBusy] = useState(false);
+const [developerCode, setDeveloperCode] = useState('');
+  const [developerBusy, setDeveloperBusy] = useState(false);
 const [developerVerified, setDeveloperVerified] = useState(false);
 useEffect(() => {
   const timer = window.setTimeout(() => {
@@ -295,7 +296,7 @@ async function startGame() {
       setMessage('Your room code is ' + createdCode);
     }
   }
-  async function developerLogin() {
+    async function developerLogin() {
     setDeveloperBusy(true);
     setMessage('');
 
@@ -307,19 +308,35 @@ async function startGame() {
 
       if (error) throw error;
 
-      const { data, error: verifyError } = await supabase.rpc('is_developer');
+      const { data: authorized, error: authError } =
+        await supabase.rpc('is_developer');
 
-      if (verifyError) throw verifyError;
+      if (authError) throw authError;
 
-      if (data === true) {
-        setDeveloperVerified(true);
-        setDeveloperPassword('');
-        setScreen('developer');
-        setMessage('Developer access granted.');
-      } else {
+      if (authorized !== true) {
         await supabase.auth.signOut();
-        setMessage('ACCESS DENIED: You are not an authorized developer.');
+        throw new Error('ACCESS DENIED: Unauthorized account.');
       }
+
+      const { data: codeValid, error: codeError } =
+        await supabase.rpc('verify_developer_code', {
+          p_code: developerCode
+        });
+
+      if (codeError) throw codeError;
+
+      if (codeValid !== true) {
+        await supabase.auth.signOut();
+        setDeveloperCode('');
+        throw new Error('ACCESS DENIED: Incorrect security code.');
+      }
+
+      setDeveloperVerified(true);
+      setDeveloperPassword('');
+      setDeveloperCode('');
+      setScreen('developer');
+      setMessage('Developer access granted.');
+
     } catch (error: any) {
       setMessage(error.message || 'Developer login failed.');
     } finally {
