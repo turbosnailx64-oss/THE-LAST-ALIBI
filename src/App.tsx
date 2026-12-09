@@ -445,7 +445,17 @@ async function startGame() {
             placeholder="DEVELOPER PASSWORD"
             autoComplete="current-password"
           />
-
+          <input
+            type="password"
+            inputMode="numeric"
+            maxLength={6}
+            value={developerCode}
+            onChange={e =>
+              setDeveloperCode(e.target.value.replace(/\D/g, '').slice(0, 6))
+            }
+            placeholder="6-DIGIT SECURITY CODE"
+            autoComplete="one-time-code"
+          />
           <button
             className="primary"
             onClick={developerLogin}
