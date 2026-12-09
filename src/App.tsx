@@ -121,20 +121,6 @@ async function loadCase(id: string) {
 
   setMessage('The crime scene is not ready yet. Please wait.');
 }
-
-  if (error) {
-    setMessage('Private role error: ' + error.message);
-    return;
-  }
-
-  const role = data?.[0];
-
-  if (role) {
-    setMyRole(role.role_name);
-    setMyPrivateData(role.private_data);
-    setScreen('role');
-  }
-}
     useEffect(() => {
     if (!roomId) return;
 
