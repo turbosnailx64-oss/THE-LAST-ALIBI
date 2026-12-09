@@ -515,6 +515,13 @@ async function startGame() {
               setMessage('');
             }}
           >
+                      <button
+            className="primary"
+            onClick={() => setScreen('solo-test')}
+            style={{ marginBottom: '12px' }}
+          >
+            <Users size={17} /> OPEN SOLO TEST LOBBY
+          </button>
             EXIT DEVELOPER MODE
           </button>
         </section>
