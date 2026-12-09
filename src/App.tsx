@@ -477,6 +477,48 @@ async function startGame() {
           </button>
         </section>
       )}
+            {screen === 'developer' && developerVerified && (
+        <section className="panel">
+          <div className="eyebrow">RESTRICTED DEVELOPER AREA</div>
+
+          <h1>DEVELOPER <span>MODE</span></h1>
+
+          <p>Welcome to your private testing dashboard.</p>
+
+          <div className="features">
+            <div>
+              <Shield />
+              <b>AUTHORIZED</b>
+              <small>Developer access verified</small>
+            </div>
+            <div>
+              <Users />
+              <b>SOLO TESTING</b>
+              <small>Private game testing</small>
+            </div>
+            <div>
+              <Fingerprint />
+              <b>SECURE MODE</b>
+              <small>Restricted access</small>
+            </div>
+          </div>
+
+          <h2>SOLO TEST ENVIRONMENT</h2>
+          <p>Next, we'll add three AI players so you can test the game alone.</p>
+
+          <button
+            className="secondary"
+            onClick={async () => {
+              await supabase.auth.signOut();
+              setDeveloperVerified(false);
+              setScreen('home');
+              setMessage('');
+            }}
+          >
+            EXIT DEVELOPER MODE
+          </button>
+        </section>
+      )}
       {screen === 'lobby' && (
         <section className="panel">
           <div className="eyebrow">PRIVATE GAME ROOM</div>
