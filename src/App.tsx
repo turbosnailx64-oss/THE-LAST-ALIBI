@@ -390,7 +390,16 @@ async function startGame() {
             </div>
             {message && <p className="notice">{message}</p>}
           </div>
-
+          <button
+            className="secondary"
+            onClick={() => {
+              setMessage('');
+              setScreen('developer-login');
+            }}
+            style={{ marginTop: '20px' }}
+          >
+            <Shield size={17} /> DEVELOPER ACCESS
+          </button>
           <div className="features">
             <div><Shield /><b>4–8 PLAYERS</b><small>Play with friends</small></div>
             <div><Search /><b>INVESTIGATE</b><small>Uncover evidence</small></div>
