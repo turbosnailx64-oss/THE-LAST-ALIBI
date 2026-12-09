@@ -447,6 +447,39 @@ async function startGame() {
           </button>
         </section>
       )}
+      {screen === 'case' && caseData && (
+        <section className="panel">
+          <div className="eyebrow">CASE FILE / CRIME SCENE</div>
+
+          <h1>{caseData.case_title}</h1>
+
+          <img
+            src={caseData.case_image}
+            alt={caseData.case_location}
+            style={{
+              width: '100%',
+              borderRadius: '12px',
+              maxHeight: '320px',
+              objectFit: 'cover'
+            }}
+          />
+
+          <h2>{caseData.case_location}</h2>
+
+          <p>{caseData.case_intro}</p>
+
+          <p>VICTIM: {caseData.victim_name}</p>
+
+          <p>DISCOVERED: {caseData.discovery_time}</p>
+
+          <button
+            className="primary"
+            onClick={() => setScreen('role')}
+          >
+            OPEN MY SECRET ROLE
+          </button>
+        </section>
+      )}
       {screen === 'role' && (
         <section className="panel">
           <div className="eyebrow">CONFIDENTIAL CASE FILE</div>
