@@ -537,34 +537,6 @@ function startSoloCase() {
           </button>
         </section>
       )}
-      /* SUSPECT CARDS — MOBILE FRIENDLY */
-
-.suspect-list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-  width: 100%;
-  margin: 25px 0;
-}
-
-.suspect-card {
-  display: block !important;
-  width: 100%;
-  min-height: 85px;
-  padding: 18px !important;
-  text-align: left !important;
-  white-space: normal;
-  line-height: 1.7;
-  letter-spacing: 0.5px;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
-.suspect-card strong {
-  display: block;
-  color: #e5bd80;
-  font-size: 15px;
-  margin-bottom: 6px;
       }
             {screen === 'developer' && developerVerified && (
         <section className="panel">
