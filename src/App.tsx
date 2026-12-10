@@ -727,11 +727,11 @@ function startSoloCase() {
     </ul>
 
     <h2>PERSONS OF INTEREST</h2>
-    <div className="features">
-      <p>01 · Estate Manager — Unknown alibi</p>
-      <p>02 · Family Member — Suspicious behaviour</p>
-      <p>03 · Security Guard — Timeline needs verification</p>
-    </div>
+<div className="features">
+  <p>01 · Estate Manager — Unknown alibi</p>
+  <p>02 · Family Member — Suspicious behaviour</p>
+  <p>03 · Security Guard — Timeline needs verification</p>
+</div>
 
     <button
       className="secondary"
