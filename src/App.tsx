@@ -789,6 +789,13 @@ function startSoloCase() {
     resize: 'vertical'
   }}
 />
+  <button
+  className="secondary"
+  onClick={() => setInvestigationNotes('')}
+  style={{ marginTop: '10px' }}
+>
+  CLEAR NOTES
+</button>
     <button
       className="secondary"
       onClick={() => setScreen('solo-case')}
