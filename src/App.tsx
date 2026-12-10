@@ -321,7 +321,7 @@ function startSoloCase() {
       victim: 'Edward Blackwood',
       summary: 'A wealthy estate owner is discovered dead inside his locked study. A broken pocket watch and a missing letter are found nearby.',
       discoveredAt: '11:45 PM',
-      image: '/cases/blackwood-manor.jpg'
+      image: '/blackwood-manor.jpg.png'
     },
     {
       title: 'DEATH AT THE GRAND HOTEL',
@@ -329,7 +329,7 @@ function startSoloCase() {
       victim: 'Richard D’Souza',
       summary: 'A businessman is found dead in his hotel suite. The room appears untouched, but a strange message is written on the mirror.',
       discoveredAt: '10:20 PM',
-      image: '/cases/grand-hotel.jpg'
+      image: '/grand-hotel.jpg.png'
     },
     {
       title: 'THE LAST VOYAGE',
@@ -337,7 +337,7 @@ function startSoloCase() {
       victim: 'Captain James Mathew',
       summary: 'The captain is found dead inside his private cabin during a storm. The ship’s logbook has mysteriously disappeared.',
       discoveredAt: '02:15 AM',
-      image: '/cases/cruise-ship.jpg'
+      image: '/cruise-ship.jpg.png'
     }
   ];
 
