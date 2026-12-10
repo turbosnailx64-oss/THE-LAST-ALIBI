@@ -729,7 +729,7 @@ function startSoloCase() {
 
     <h2>PERSONS OF INTEREST</h2>
 
-<div className="features">
+<div className="suspect-list">
   {[
     { name: 'Estate Manager', detail: 'Claims to have been in the office.', secret: 'A witness saw him near the study.' },
     { name: 'Family Member', detail: 'Claims to have been asleep.', secret: 'A recent argument with the victim was reported.' },
@@ -737,7 +737,7 @@ function startSoloCase() {
   ].map((suspect, index) => (
     <button
       key={suspect.name}
-      className="secondary"
+      className="secondary suspect-card"
       style={{ width: '100%', marginBottom: '10px', textAlign: 'left' }}
       onClick={() => setSelectedSuspect(selectedSuspect === index ? null : index)}
     >
