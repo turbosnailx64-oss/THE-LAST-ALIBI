@@ -771,6 +771,24 @@ function startSoloCase() {
     }</p>
   </div>
 )}
+    <h2>INVESTIGATOR'S NOTEBOOK</h2>
+<p>Record clues, contradictions and your suspicions.</p>
+
+<textarea
+  value={investigationNotes}
+  onChange={(e) => setInvestigationNotes(e.target.value)}
+  placeholder="Write your investigation notes here..."
+  rows={6}
+  style={{
+    width: '100%',
+    padding: '12px',
+    background: '#171116',
+    color: '#ffffff',
+    border: '1px solid #b88b57',
+    borderRadius: '8px',
+    resize: 'vertical'
+  }}
+/>
     <button
       className="secondary"
       onClick={() => setScreen('solo-case')}
