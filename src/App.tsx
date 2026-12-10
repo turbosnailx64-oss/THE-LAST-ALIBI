@@ -727,12 +727,32 @@ function startSoloCase() {
     </ul>
 
     <h2>PERSONS OF INTEREST</h2>
-<div className="features">
-  <p>01 · Estate Manager — Unknown alibi</p>
-  <p>02 · Family Member — Suspicious behaviour</p>
-  <p>03 · Security Guard — Timeline needs verification</p>
-</div>
 
+<div className="features">
+  {[
+    { name: 'Estate Manager', detail: 'Claims to have been in the office.', secret: 'A witness saw him near the study.' },
+    { name: 'Family Member', detail: 'Claims to have been asleep.', secret: 'A recent argument with the victim was reported.' },
+    { name: 'Security Guard', detail: 'Claims to have been on patrol.', secret: 'The security log has a missing entry.' }
+  ].map((suspect, index) => (
+    <button
+      key={suspect.name}
+      className="secondary"
+      style={{ width: '100%', marginBottom: '10px', textAlign: 'left' }}
+      onClick={() => setSelectedSuspect(selectedSuspect === index ? null : index)}
+    >
+      <strong>{index + 1}. {suspect.name}</strong>
+      <br />
+      {suspect.detail}
+
+      {selectedSuspect === index && (
+        <p style={{ marginTop: '12px', color: '#d8b47a' }}>
+          CONFIDENTIAL CLUE: {suspect.secret}
+        </p>
+      )}
+    </button>
+  ))}
+</div>
+    
     <button
       className="secondary"
       onClick={() => setScreen('solo-case')}
