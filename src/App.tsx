@@ -34,6 +34,7 @@ const [developerCode, setDeveloperCode] = useState('');
 const [developerVerified, setDeveloperVerified] = useState(false);
 const [soloRoles, setSoloRoles] = useState<{ name: string; role: string }[]>([]);
 const [soloCase, setSoloCase] = useState<any>(null);
+const [selectedSuspect, setSelectedSuspect] = useState<number | null>(null); 
   useEffect(() => {
   const timer = window.setTimeout(() => {
     setShowIntro(false);
