@@ -537,7 +537,6 @@ function startSoloCase() {
           </button>
         </section>
       )}
-      }
             {screen === 'developer' && developerVerified && (
         <section className="panel">
           <div className="eyebrow">RESTRICTED DEVELOPER AREA</div>
