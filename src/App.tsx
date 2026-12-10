@@ -752,7 +752,24 @@ function startSoloCase() {
     </button>
   ))}
 </div>
-    
+    <h2>INTERROGATION ROOM</h2>
+<p>Select a suspect above to review their statement.</p>
+
+{selectedSuspect !== null && (
+  <div className="features">
+    <h3>QUESTIONING: {
+      ['Estate Manager', 'Family Member', 'Security Guard'][selectedSuspect]
+    }</h3>
+    <p>What were you doing before the victim was discovered?</p>
+    <p><b>STATEMENT:</b> {
+      [
+        'I was checking the office records. I never entered the study.',
+        'I was in my bedroom. I heard nothing unusual.',
+        'I was patrolling the eastern corridor throughout the night.'
+      ][selectedSuspect]
+    }</p>
+  </div>
+)}
     <button
       className="secondary"
       onClick={() => setScreen('solo-case')}
